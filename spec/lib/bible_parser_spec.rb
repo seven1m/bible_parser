@@ -84,6 +84,20 @@ describe BibleParser do
     describe '#verses' do
       let(:verses) { subject.verses }
 
+      it 'preserves combined verse numbers and excludes published verse labels' do
+        xml = <<~XML
+          <usfx><book id="JHN"><h>John</h><c id="4" />
+            <v id="6-8" />First.<vp>7<it>a</it></vp> Second.<f><vp>8</vp>Note.</f> Third.<ve />
+            <v id="9" />Next.<ve />
+          </book></usfx>
+        XML
+
+        bridge, next_verse = BibleParser.new(xml).verses
+        expect(bridge.to_h).to include(num: 6, num_end: 8, text: 'First. Second. Third.')
+        expect(bridge.to_s).to eq('John 4:6-8')
+        expect(next_verse.to_h).not_to have_key(:num_end)
+      end
+
       it 'returns an array of all verses' do
         expect(verses.size).to eq(8) # only 8 verses in our sample
         gen1_1 = verses.first

@@ -51,6 +51,7 @@ class BibleParser
           document = document_class.new(io: @io, iterator: :verse, iterate_book_id: book_id, iterate_chapter_num: chapter_num) do |verse|
             yield Verse.new(
               num: verse[:num],
+              num_end: verse[:num_end],
               text: verse[:text],
               book_id: verse[:book_id],
               book_num: verse[:book_num],

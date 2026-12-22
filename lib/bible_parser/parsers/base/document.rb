@@ -43,6 +43,7 @@ class BibleParser
           return if @iterate_chapter_num && @iterate_chapter_num != @chapter
           @block.call(
             num: @verse,
+            num_end: @verse_end,
             book_id: @book_id,
             book_num: @book_num,
             book_title: @book_title,

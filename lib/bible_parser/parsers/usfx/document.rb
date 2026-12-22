@@ -24,6 +24,8 @@ class BibleParser
             end_verse
           when 'f', 'x'
             start_footnote(attributes)
+          when 'vp'
+            @published_verse_depth = @published_verse_depth.to_i + 1
           end
         end
 
@@ -39,6 +41,8 @@ class BibleParser
             end_book_title
           when 'f', 'x'
             end_footnote
+          when 'vp'
+            @published_verse_depth -= 1
           end
         end
 
@@ -65,7 +69,10 @@ class BibleParser
         end
 
         def start_verse(attributes)
-          @verse = Hash[attributes]['id'].to_i
+          id = Hash[attributes]['id']
+          @verse = id.to_i
+          range_end = id.to_s[/\A\d+-(\d+)\z/, 1].to_i
+          @verse_end = range_end > @verse ? range_end : nil
           @text = ''
           @mode = 'verse'
         end
@@ -79,6 +86,8 @@ class BibleParser
         end
 
         def characters(string)
+          return if @published_verse_depth.to_i.positive?
+
           case @mode
           when 'book-title'
             @book_title << string.gsub(/\n/, '')

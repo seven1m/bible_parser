@@ -1,9 +1,10 @@
 class BibleParser
   class Verse
-    attr_reader :num, :book_id, :book_num, :book_title, :chapter_num, :text
+    attr_reader :num, :num_end, :book_id, :book_num, :book_title, :chapter_num, :text
 
-    def initialize(num:, book_id:, book_num:, book_title:, chapter_num:, text:, parser:)
+    def initialize(num:, book_id:, book_num:, book_title:, chapter_num:, text:, parser:, num_end: nil)
       @num = num
+      @num_end = num_end
       @book_id = book_id
       @book_num = book_num
       @book_title = book_title
@@ -17,7 +18,7 @@ class BibleParser
     end
 
     def to_s
-      "#{book_title} #{chapter_num}:#{num}"
+      "#{book_title} #{chapter_num}:#{num}" + (num_end ? "-#{num_end}" : '')
     end
 
 
@@ -41,7 +42,7 @@ class BibleParser
     end
 
     def to_h
-      {
+      data = {
         num:         num,
         book_id:     book_id,
         book_num:    book_num,
@@ -49,6 +50,8 @@ class BibleParser
         chapter_num: chapter_num,
         text:        text
       }
+      data[:num_end] = num_end if num_end
+      data
     end
   end
 end
