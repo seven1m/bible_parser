@@ -1,3 +1,8 @@
+# 1.1.5 (Dec 22, 2026)
+
+- FIX: USFX: Preserve the end of combined verse ranges as `num_end`
+- FIX: USFX: Keep published verse labels (`<vp>`) out of verse text
+
 # 1.1.4 (Nov 7, 2026)
 
 - FIX: OSIS: Read chapter and verse numbers from identifiers when `n` is absent
